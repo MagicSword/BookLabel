@@ -8,5 +8,19 @@
 2026-12-17
 
 - TODO
-  1. 詳細的 README.txt
-  2. 把 github 更新、make pdf, clean ，寫到 Makefile  
+  1. 詳細的 README.txt -v
+  2. 把 github 更新、make pdf, clean ，寫到 Makefile  -v , 使用 opencode
+
+- 更新 Makefile，統一專案操作入口（使用 opencode）：
+  1. 新增 `make update`：執行 `git push -u origin main` 推送 main 分支。
+  2. 新增 `make pdf`：執行 `uv run src/simple_table_grid.py` 產生書籍標籤 PDF。
+  3. 新增 `make help`：自動解析 Makefile 中的 `##` 註解，列出所有指令與功能。
+  4. 保留原有 `init`、`test` 指令，並加上 `.PHONY` 宣告。
+  5. 已實際執行 `make help` 驗證輸出正確。
+
+- 更新 README.md，補充詳細使用說明：
+  1. 新增環境需求與安裝方式（make init / uv sync）。
+  2. 新增 Makefile 指令對照表，說明各指令對應的實際動作。
+  3. 新增產生 PDF 的流程說明（讀取 src/bookshelf_main.csv、輸出檔名規則、中文字型自動搜尋）。
+  4. 新增 GitHub 認證與推送說明（gh auth login / make update）。
+  5. 新增專案結構說明。
